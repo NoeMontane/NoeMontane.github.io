@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noé, portfolio audiovisuel</title>
+<meta name="description" content="Films, journal de production, exposition et documentaire à Lamu : le portfolio audiovisuel de Noé.">
+<meta property="og:title" content="Noé, portfolio audiovisuel">
+<meta property="og:description" content="Films, journal de production, exposition et documentaire à Lamu.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2327170f'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='40' font-weight='700' text-anchor='middle' fill='%23f2f0ea'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-width film, then bands that take the brand's own grounds: sea, wood, sailcloth. Left aligned throughout. */
+:root{
+  color-scheme:light;
+  --bois:#27170f; --voile:#f2f0ea; --mer:#a9cdd7; --feuille:#55754f; --soustitre:#f0bd3f; --encre:#1d120c;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(16px,4.5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--voile);color:var(--encre);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--soustitre);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(42px,7vw,104px);line-height:.95}
+h3{font-size:clamp(22px,2.4vw,32px);line-height:1.15;font-weight:500}
+h4{font-size:20px;line-height:1.2;margin-top:14px}
+p{max-width:62ch}
+section{padding:clamp(64px,9vw,140px) var(--gut);scroll-margin-top:48px}
+
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px var(--gut);background:var(--bois);color:var(--voile);font-size:15px;font-weight:500}
+nav .me{font:700 20px/1 var(--display);margin-right:auto;text-decoration:none}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{position:relative;background:var(--bois);color:#fff;height:clamp(440px,56.25vw,calc(100vh - 96px));overflow:hidden}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,10,5,.72),rgba(20,10,5,0) 52%);pointer-events:none}
+.hero .id{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(54px,7vw,86px)}
+.hero h1{font-size:clamp(72px,11.5vw,180px);line-height:.85;letter-spacing:-.045em}
+.hero .id .claim{font:500 clamp(22px,3vw,44px)/1.15 var(--display);margin-top:18px;max-width:24ch}
+.hero .id p+p{font-size:clamp(15px,1.4vw,19px);margin-top:8px;max-width:44ch}
+.sub{position:absolute;z-index:2;left:0;right:0;bottom:18px;text-align:center;color:var(--soustitre);font-weight:500;font-size:16px;text-shadow:0 1px 3px #000;padding:0 64px}
+.pause{position:absolute;z-index:3;right:12px;bottom:10px;color:#fff;font-size:14px;padding:6px 10px;background:rgba(20,10,5,.55);border-radius:4px}
+
+.about{background:var(--mer);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(32px,6vw,100px);align-items:center}
+.about .lead{font:500 clamp(28px,3.6vw,54px)/1.16 var(--display);letter-spacing:-.015em;max-width:22ch;text-wrap:balance;margin-bottom:34px}
+.about p+p{margin-top:18px}
+.portrait{justify-self:end;width:100%;max-width:440px;background:#fff;padding:12px 12px 0;transform:rotate(2deg);box-shadow:0 18px 40px rgba(29,18,12,.22)}
+.portrait img{width:100%;height:auto}
+.portrait figcaption{font:500 18px/1.3 var(--display);padding:14px 4px 18px}
+
+.films{background:var(--bois);color:var(--voile)}
+.films>p,.docu>p,.journal>p{margin-top:18px;opacity:.86}
+.films h3,.docu h3,.journal h3{margin:clamp(48px,6vw,88px) 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 24px}
+.solo .film{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:clamp(20px,4vw,56px)}
+.solo .play{grid-row:1/4}
+.solo h4{grid-row:2;align-self:end;font-size:clamp(22px,3vw,38px)}
+.solo p{grid-row:3}
+.film p{font-size:15px;opacity:.82;margin-top:4px}
+.play{display:block;position:relative;width:100%;overflow:hidden;background:#000;border-radius:3px}
+.play img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease,opacity .3s}
+.tall .play img{aspect-ratio:9/16}
+.play:hover img{transform:scale(1.025);opacity:.88}
+.tri{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--soustitre)}
+.tri::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid var(--encre);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:2px 7px;border-radius:3px;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px 24px;margin-top:48px;align-items:end}
+.feature h4{font-size:clamp(24px,3vw,40px);margin-top:20px}
+.feature p{font-size:17px}
+.duo .film:not(.feature) h4{margin-top:20px}
+
+.campaign>p{margin-top:20px}
+.proverb{font:500 clamp(22px,2.6vw,36px)/1.25 var(--display);color:var(--feuille);margin-top:28px;max-width:30ch}
+.chapter{margin-top:clamp(56px,7vw,104px)}
+.chapter h3{margin-bottom:20px}
+.rows{--h:440px;display:flex;flex-wrap:wrap;gap:12px}
+.rows::after{content:"";flex-grow:2}
+.rows figure{flex:var(--r) 1 calc(var(--r)*var(--h));min-width:0;max-width:calc(var(--r)*var(--h)*1.35)}
+.ph{display:block;width:100%;cursor:zoom-in}
+.rows img{width:100%;height:auto}
+
+.docu{background:var(--encre);color:var(--voile)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px 16px}
+.people img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:brightness(1.07)}
+.people figcaption{font-size:15px;margin-top:8px}
+
+.journal{background:var(--feuille);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 12px;margin-top:44px;max-width:1400px}
+.steps .ph img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.journal figcaption{font:500 18px/1.3 var(--display);margin-top:8px}
+.journal .film p{opacity:.92}
+
+.expo{background:#17245c;color:#fff;overflow:hidden}
+.expo h2{color:#ff7a62;font-size:clamp(48px,8.4vw,128px);line-height:.9;letter-spacing:-.035em}
+.expo h3{margin:clamp(56px,7vw,96px) 0 12px}
+.billboard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
+.billboard .n{font:500 clamp(24px,2.6vw,36px)/1.2 var(--display);margin-bottom:18px}
+.billboard p+p{margin-top:18px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:32px;border-top:1px solid rgba(255,255,255,.3);padding-top:24px}
+.facts dt{font-weight:600;color:#a9cdd7}
+.posters{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,22px);padding:16px 6px 46px}
+.posters .ph{width:min(50%,340px);flex:0 1 auto;min-width:0;box-shadow:0 20px 44px rgba(0,0,0,.45);transition:transform .35s ease}
+.posters .ph:first-child{transform:rotate(-3deg)}
+.posters .ph:last-child{transform:rotate(3deg) translateY(30px)}
+.posters .ph:hover,.posters .ph:focus-visible{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.posters img{width:100%;height:auto}
+.hint{opacity:.85}
+.line{display:flex;gap:30px;overflow-x:auto;padding:30px var(--gut) 34px;margin:12px calc(var(--gut)*-1) 0;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);scrollbar-color:#a9cdd7 transparent}
+.print{position:relative;flex:none;scroll-snap-align:start;background:#fbfaf6;color:var(--encre);padding:10px 10px 0;margin-top:6px;transform-origin:50% 0;transform:rotate(var(--tilt,-1.6deg));transition:transform .35s ease;box-shadow:0 14px 28px rgba(0,0,0,.35);width:calc(var(--r)*var(--ph) + 20px)}
+.print:nth-child(even){--tilt:1.8deg;margin-top:20px}
+.print:hover,.print:focus-within{transform:rotate(0)}
+.print::before{content:"";position:absolute;left:50%;top:-20px;width:13px;height:36px;margin-left:-6px;background:#c99a62;border-radius:3px;box-shadow:inset 0 -14px 0 #b4854f}
+.print::after{content:"";position:absolute;top:-8px;left:-32px;right:-2px;height:2px;background:rgba(255,255,255,.55)}
+.line{--ph:400px}
+.print img{width:100%;height:var(--ph);object-fit:cover}
+.print figcaption{font:500 16px/1.25 var(--display);padding:12px 2px 16px}
+.scrollers{display:flex;gap:12px}
+.scrollers button{border:1px solid rgba(255,255,255,.5);padding:9px 18px;border-radius:4px;font-weight:600}
+.walk{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:36px 24px;margin-top:22px}
+
+.wide{max-width:1100px}
+
+.contact{background:var(--mer)}
+.contact>p{margin-top:18px}
+.contact .mail,.contact .tel{display:block;width:fit-content;max-width:100%;font:700 clamp(25px,5.4vw,84px)/1.1 var(--display);letter-spacing:-.025em;margin-top:34px;overflow-wrap:anywhere}
+.contact .tel{margin-top:10px;font-variant-numeric:tabular-nums}
+.contact .row{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;margin-top:26px;font-weight:600}
+.copy{background:var(--encre);color:var(--voile);padding:11px 18px;border-radius:4px;font-weight:600}
+
+dialog{border:0;padding:0;background:transparent;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:rgba(15,8,4,.96)}
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px 16px 20px}
+.stage img,.stage video{max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;min-height:0;object-fit:contain}
+.stage video{width:min(1280px,100%);height:calc(100dvh - 150px)}
+.stage .cap{font-size:15px;color:var(--soustitre);text-align:center}
+.x{position:absolute;top:12px;right:14px;background:var(--voile);color:var(--encre);padding:7px 14px;border-radius:4px;font-weight:600;z-index:2}
+.arrows{display:flex;gap:12px}
+.arrows button{border:1px solid rgba(255,255,255,.45);padding:7px 16px;border-radius:4px}
+
+@media (max-width:760px){
+  .about,.billboard,.duo{grid-template-columns:minmax(0,1fr)}
+  .portrait{justify-self:center;max-width:340px;margin-top:8px}
+  .rows{--h:270px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .line{--ph:300px;gap:24px}
+  .walk{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .solo .film{grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:16px}
+  .walk h4{font-size:17px}
+  nav{gap:6px 8px;font-size:12px}
+  nav .me{width:100%}
+  section{scroll-margin-top:84px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play img,.print,.posters .ph{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <a class="me" href="#accueil">Noé</a>
+  <a href="#films">Films</a>
+  <a href="#journal">Journal</a>
+  <a href="#expo">Expo</a>
+  <a href="#campagne">Campagne</a>
+  <a href="#documentaire">Documentaire</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="accueil">
+  <video id="heroVideo" src="vid/hero.mp4" poster="img/p_hero.jpg" muted loop playsinline preload="auto" aria-label="Extraits des rushs de la campagne à Lamu"></video>
+  <div class="id">
+    <h1>Noé</h1>
+    <p class="claim">Je filme les gens, les gestes et la lumière.</p>
+    <p>Audiovisuel et création digitale pour artdepercevoir.</p>
+  </div>
+  <div class="sub" id="sub">Les dunes</div>
+  <button type="button" class="pause" id="pause">Pause</button>
+</header>
+
+<section class="about" aria-label="À propos">
+  <div>
+    <p class="lead">Raconter des histoires du monde par l’image, inspiré par l’inconnu.</p>
+    <p>Chez artdepercevoir, atelier de création né en 2021 d’une amitié entre jeunes Parisiens, je m’occupe de l’audiovisuel et de la création digitale. Filmer, monter, publier : le voyage continue sur les écrans.</p>
+    <p>Je travaille notamment aux côtés d’Anto (vêtements), d’Oskar (vêtements et production musicale) et de Théo (design graphique).</p>
+  </div>
+  <figure class="portrait">
+    <img src="img/noe.jpg" alt="Noé, en marinière bleue, souriant pendant une interview à Lamu" width="1060" height="1325">
+    <figcaption>Pour une fois, c’est moi qu’on interviewe.</figcaption>
+  </figure>
+</section>
+
+<section class="films" id="films">
+  <h2>Films</h2>
+  <p>Montez le son. Du film long au format vertical, en passant par les cinématiques de voyage.</p>
+  <div class="duo"><article class="film feature"><button type="button" class="play" data-video="vid/pecheur.mp4" data-title="Le pêcheur en jaune" data-poster="img/p_pecheur.jpg" aria-label="Lire : Le pêcheur en jaune"><img src="img/p_pecheur.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">1:09</span></button><h4>Le pêcheur en jaune</h4><p>Un filet, une perche, du jaune et la mer.</p></article><article class="film "><button type="button" class="play" data-video="vid/mvuvi.mp4" data-title="MVUVI, le film de la collection" data-poster="img/p_mvuvi.jpg" aria-label="Lire : MVUVI, le film de la collection"><img src="img/p_mvuvi.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:57</span></button><h4>MVUVI, le film de la collection</h4><p>« Mvuvi » veut dire pêcheur en swahili. La côte swahilie, ses kikoys et les routes de l’océan Indien.</p></article></div>
+  <h3>Cinématiques</h3>
+  <div class="grid"><article class="film "><button type="button" class="play" data-video="vid/unknown.mp4" data-title="Inspired by the unknown" data-poster="img/p_unknown.jpg" aria-label="Lire : Inspired by the unknown"><img src="img/p_unknown.jpg" alt="" width="1280" height="960" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:20</span></button><h4>Inspired by the unknown</h4><p>Les gens, les habitudes, les vibrations. Le film manifeste.</p></article><article class="film "><button type="button" class="play" data-video="vid/kenya.mp4" data-title="This is Kenya" data-poster="img/p_kenya.jpg" aria-label="Lire : This is Kenya"><img src="img/p_kenya.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:21</span></button><h4>This is Kenya</h4><p>La route, la plage, le marché, la savane. Version sans son.</p></article><article class="film "><button type="button" class="play" data-video="vid/lamu.mp4" data-title="Lamu again" data-poster="img/p_lamu.jpg" aria-label="Lire : Lamu again"><img src="img/p_lamu.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:11</span></button><h4>Lamu again</h4><p>Boutres, dunes et ânes, de retour sur l’île.</p></article></div>
+  <h3>Format vertical</h3>
+  <div class="solo"><article class="film tall"><button type="button" class="play" data-video="vid/triple.mp4" data-title="Lamu en trois écrans" data-poster="img/p_triple.jpg" aria-label="Lire : Lamu en trois écrans"><img src="img/p_triple.jpg" alt="" width="720" height="1280" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:11</span></button><h4>Lamu en trois écrans</h4><p>Trois scènes de la vie de l’île, empilées à la verticale.</p></article></div>
+</section>
+
+<section class="journal" id="journal">
+  <h2>Journal de production</h2>
+  <p>Avant la photo, il y a le croquis, la couleur, la toile, l’aiguille et le bois. Voilà comment ça se fabrique.</p>
+  <div class="steps"><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_croquis.jpg" aria-label="Agrandir : Le croquis"><img src="img/j_croquis.jpg" alt="Dessin technique d’une surchemise avec un échantillon de tissu" width="1050" height="1400" loading="lazy"></button><figcaption>Le croquis</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_couleurs.jpg" aria-label="Agrandir : Les couleurs"><img src="img/j_couleurs.jpg" alt="Nuancier peint à la main sur une toile" width="1050" height="1400" loading="lazy"></button><figcaption>Les couleurs</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_teinture.jpg" aria-label="Agrandir : La teinture"><img src="img/j_teinture.jpg" alt="Un tissu clair plongé dans un bain de teinture" width="540" height="720" loading="lazy"></button><figcaption>La teinture</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_toile.jpg" aria-label="Agrandir : La toile"><img src="img/j_toile.jpg" alt="Prototype en toile écrue sur un mannequin" width="1050" height="1400" loading="lazy"></button><figcaption>La toile</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_couture.jpg" aria-label="Agrandir : L’aiguille"><img src="img/j_couture.jpg" alt="Machine à coudre piquant une découpe en zigzag" width="1050" height="1400" loading="lazy"></button><figcaption>L’aiguille</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_veste.jpg" aria-label="Agrandir : L’essayage"><img src="img/j_veste.jpg" alt="Veste à couture en zigzag essayée devant un miroir" width="1050" height="1400" loading="lazy"></button><figcaption>L’essayage</figcaption></figure><figure style="--r:0.7536"><button type="button" class="ph" data-full="img/j_mancala.jpg" aria-label="Agrandir : Le bao"><img src="img/j_mancala.jpg" alt="Plateaux de bao en bois sculpté" width="1055" height="1400" loading="lazy"></button><figcaption>Le bao</figcaption></figure><figure style="--r:0.7001"><button type="button" class="ph" data-full="img/j_coffret.jpg" aria-label="Agrandir : Le coffret"><img src="img/j_coffret.jpg" alt="Coffret en bois à motif d’écailles" width="978" height="1397" loading="lazy"></button><figcaption>Le coffret</figcaption></figure><figure style="--r:0.5621"><button type="button" class="ph" data-full="img/j_chaises.jpg" aria-label="Agrandir : Les assises"><img src="img/j_chaises.jpg" alt="Chaises en bois sombre dans un atelier" width="787" height="1400" loading="lazy"></button><figcaption>Les assises</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" data-full="img/j_equipe.jpg" aria-label="Agrandir : La pause photo"><img src="img/j_equipe.jpg" alt="Trois sourires en selfie dans une cour" width="1050" height="1400" loading="lazy"></button><figcaption>La pause photo</figcaption></figure></div>
+  <h3>Les épisodes et les coulisses</h3>
+  <div class="grid"><article class="film "><button type="button" class="play" data-video="vid/vlog6.mp4" data-title="Épisode 6, retour à l’atelier" data-poster="img/p_vlog6.jpg" aria-label="Lire : Épisode 6, retour à l’atelier"><img src="img/p_vlog6.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:50</span></button><h4>Épisode 6, retour à l’atelier</h4><p>Premier atelier avec Diana et lancement de la production.</p></article><article class="film "><button type="button" class="play" data-video="vid/vlog7.mp4" data-title="Épisode 7, les artisans" data-poster="img/p_vlog7.jpg" aria-label="Lire : Épisode 7, les artisans"><img src="img/p_vlog7.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:59</span></button><h4>Épisode 7, les artisans</h4><p>La rencontre avec les artisans de Lamu, dont Ali Lamu.</p></article><article class="film "><button type="button" class="play" data-video="vid/ep10.mp4" data-title="Épisode 10, le patronage" data-poster="img/p_ep10.jpg" aria-label="Lire : Épisode 10, le patronage"><img src="img/p_ep10.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:43</span></button><h4>Épisode 10, le patronage</h4><p>Du premier croquis aux patrons, puis aux prototypes.</p></article><article class="film "><button type="button" class="play" data-video="vid/ep11.mp4" data-title="Épisode 11, dessiner la collection" data-poster="img/p_ep11.jpg" aria-label="Lire : Épisode 11, dessiner la collection"><img src="img/p_ep11.jpg" alt="" width="720" height="1280" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:46</span></button><h4>Épisode 11, dessiner la collection</h4><p>Architecture swahilie, voiles, poissons et planches d’inspiration.</p></article><article class="film "><button type="button" class="play" data-video="vid/atelier.mp4" data-title="Au métier, à la teinture" data-poster="img/p_atelier.jpg" aria-label="Lire : Au métier, à la teinture"><img src="img/p_atelier.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:25</span></button><h4>Au métier, à la teinture</h4><p>Les bobines, le métier à tisser, le bain de teinture.</p></article><article class="film "><button type="button" class="play" data-video="vid/coulisses.mp4" data-title="Plateau au bord de l’eau" data-poster="img/p_coulisses.jpg" aria-label="Lire : Plateau au bord de l’eau"><img src="img/p_coulisses.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:40</span></button><h4>Plateau au bord de l’eau</h4><p>Tapis, échelle, parapluie : le décor se monte sous un ciel gris.</p></article></div>
+</section>
+
+<section class="expo" id="expo">
+  <div class="billboard">
+    <div>
+      <p class="n">Exposition N°1</p>
+      <h2>Before the F(l)ight</h2>
+      <p style="margin-top:28px">Un week-end à Paris pour tout accrocher avant le décollage : des tirages au-dessus des têtes, des lanternes en papier, une machine à coudre près de la fenêtre, du son au fond de la salle et du monde jusque sur le trottoir.</p>
+      <dl class="facts">
+        <dt>Quand</dt><dd>26 et 27 avril 2025<br>samedi 14 h à 19 h, dimanche 11 h à 19 h</dd>
+        <dt>Où</dt><dd>24 rue des Petites Écuries, Paris 10e</dd>
+        <dt>Au menu</dt><dd>DJ set, photographie, tees, kikoys, livres, archives et les amis</dd>
+      </dl>
+    </div>
+    <div class="posters"><button type="button" class="ph" data-full="img/x_affiche_peche.jpg" aria-label="Agrandir : Affiche Before the F(l)ight, pêcheur au crépuscule"><img src="img/x_affiche_peche.jpg" alt="Affiche Before the F(l)ight, pêcheur au crépuscule" width="862" height="1182" loading="lazy"></button><button type="button" class="ph" data-full="img/x_affiche_sel.jpg" aria-label="Agrandir : Affiche Before the F(l)ight, lac salé"><img src="img/x_affiche_sel.jpg" alt="Affiche Before the F(l)ight, lac salé" width="857" height="1201" loading="lazy"></button></div>
+  </div>
+  <h3>Suivez le fil</h3>
+  <p class="hint">De la rue au coin son. Faites glisser, touchez un tirage pour l’agrandir.</p>
+  <div class="line" id="line" tabindex="0" role="region" aria-label="Photos de l’exposition"><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_file.jpg" aria-label="Agrandir : La rue se remplit"><img src="img/x_file.jpg" alt="Foule et vélos devant l’exposition, un maillot ADP 52 au premier plan" width="720" height="1280" loading="lazy"></button><figcaption>La rue se remplit</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_rue.jpg" aria-label="Agrandir : Les kikoys au 24"><img src="img/x_rue.jpg" alt="Échelle de kikoys et affiche à l’entrée" width="720" height="1280" loading="lazy"></button><figcaption>Les kikoys au 24</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_tees.jpg" aria-label="Agrandir : Le comptoir"><img src="img/x_tees.jpg" alt="Tees suspendus au-dessus du comptoir et des affiches" width="720" height="1280" loading="lazy"></button><figcaption>Le comptoir</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_comptoir.jpg" aria-label="Agrandir : Les affiches"><img src="img/x_comptoir.jpg" alt="Deux affiches de l’exposition collées au comptoir" width="720" height="1280" loading="lazy"></button><figcaption>Les affiches</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_mur.jpg" aria-label="Agrandir : Le mur d’images"><img src="img/x_mur.jpg" alt="Tirages et miroirs accrochés au mur" width="720" height="1280" loading="lazy"></button><figcaption>Le mur d’images</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_verriere.jpg" aria-label="Agrandir : Sous les lanternes"><img src="img/x_verriere.jpg" alt="Lanternes en papier, tirages suspendus, portant et kikoys pliés" width="720" height="1280" loading="lazy"></button><figcaption>Sous les lanternes</figcaption></figure><figure class="print" style="--r:0.7500"><button type="button" class="ph" data-full="img/x_atelier_salle.jpg" aria-label="Agrandir : Le coin couture"><img src="img/x_atelier_salle.jpg" alt="Vestes sur portant et machine à coudre sous les tirages" width="1350" height="1800" loading="lazy"></button><figcaption>Le coin couture</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_pieces.jpg" aria-label="Agrandir : Les pièces"><img src="img/x_pieces.jpg" alt="Tote bag et sweat accrochés près des textes" width="720" height="1280" loading="lazy"></button><figcaption>Les pièces</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_son2.jpg" aria-label="Agrandir : Le sound dept."><img src="img/x_son2.jpg" alt="DJ aux platines, un globe posé devant" width="720" height="1280" loading="lazy"></button><figcaption>Le sound dept.</figcaption></figure><figure class="print" style="--r:0.5625"><button type="button" class="ph" data-full="img/x_archives.jpg" aria-label="Agrandir : Les archives"><img src="img/x_archives.jpg" alt="Panneau consacré à l’identité et aux archives" width="720" height="1280" loading="lazy"></button><figcaption>Les archives</figcaption></figure><figure class="print" style="--r:0.7500"><button type="button" class="ph" data-full="img/x_monde.jpg" aria-label="Agrandir : Le monde dedans"><img src="img/x_monde.jpg" alt="La salle pleine, vue depuis l’escalier" width="1350" height="1800" loading="lazy"></button><figcaption>Le monde dedans</figcaption></figure><figure class="print" style="--r:1.3333"><button type="button" class="ph" data-full="img/x_bande.jpg" aria-label="Agrandir : Tous devant la porte"><img src="img/x_bande.jpg" alt="Photo de groupe sur le trottoir, sous l’affiche" width="1800" height="1350" loading="lazy"></button><figcaption>Tous devant la porte</figcaption></figure></div>
+  <div class="scrollers"><button type="button" data-dir="-1">Reculer</button><button type="button" data-dir="1">Avancer</button></div>
+  <h3>Comme si vous y étiez</h3>
+  <div class="walk"><article class="film tall"><button type="button" class="play" data-video="vid/expo_visite.mp4" data-title="La visite" data-poster="img/p_expo_visite.jpg" aria-label="Lire : La visite"><img src="img/p_expo_visite.jpg" alt="" width="720" height="1280" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:39</span></button><h4>La visite</h4><p>On pousse la porte et on fait le tour, en une prise.</p></article><article class="film tall"><button type="button" class="play" data-video="vid/expo_ambiance.mp4" data-title="Dedans, dehors" data-poster="img/p_expo_ambiance.jpg" aria-label="Lire : Dedans, dehors"><img src="img/p_expo_ambiance.jpg" alt="" width="720" height="1280" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:21</span></button><h4>Dedans, dehors</h4><p>La file dans la rue, le comptoir, la salle pleine.</p></article></div>
+</section>
+
+<section class="campaign" id="campagne">
+  <h2>La campagne MVUVI</h2>
+  <p>Une collection inspirée par Lamu, ancrée sur la côte swahilie et façonnée par des mains locales. Touchez une image pour l’agrandir.</p>
+  <p class="proverb">« Haraka haraka haina baraka. » La précipitation n’apporte rien de bon.</p>
+  <div class="chapter"><h3>Plage de Shela</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_01_cover.jpg" aria-label="Agrandir : Profil et feuille de bananier, veste en denim"><img src="img/c_01_cover.jpg" alt="Profil et feuille de bananier, veste en denim" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_02_fisher.jpg" aria-label="Agrandir : Pêcheur en chemise jaune portant un filet"><img src="img/c_02_fisher.jpg" alt="Pêcheur en chemise jaune portant un filet" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_01400.jpg" aria-label="Agrandir : Silhouette tenant une palme sous un ciel couvert"><img src="img/a_01400.jpg" alt="Silhouette tenant une palme sous un ciel couvert" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_01219.jpg" aria-label="Agrandir : Filet et coquillage suspendus face à la mer"><img src="img/a_01219.jpg" alt="Filet et coquillage suspendus face à la mer" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_01504.jpg" aria-label="Agrandir : Modèle debout sur un rocher au bord de l’eau"><img src="img/a_01504.jpg" alt="Modèle debout sur un rocher au bord de l’eau" width="1080" height="1616" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Les dunes</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_03_dune_a.jpg" aria-label="Agrandir : Chemise écrue et pantalon brique dans le sable"><img src="img/c_03_dune_a.jpg" alt="Chemise écrue et pantalon brique dans le sable" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_hat.jpg" aria-label="Agrandir : Chapeau tressé, chemise écrue"><img src="img/a_hat.jpg" alt="Chapeau tressé, chemise écrue" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_04_dune_b.jpg" aria-label="Agrandir : Disque graphique et fibres naturelles"><img src="img/c_04_dune_b.jpg" alt="Disque graphique et fibres naturelles" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_01513.jpg" aria-label="Agrandir : Coiffe perlée au sommet d’une dune"><img src="img/a_01513.jpg" alt="Coiffe perlée au sommet d’une dune" width="1080" height="1616" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Manda, à marée basse</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_09_shell.jpg" aria-label="Agrandir : Ensemble brique, coquillage en main, debout sur un rocher"><img src="img/c_09_shell.jpg" alt="Ensemble brique, coquillage en main, debout sur un rocher" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02056.jpg" aria-label="Agrandir : Duo en vestes orangées"><img src="img/a_02056.jpg" alt="Duo en vestes orangées" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_01999.jpg" aria-label="Agrandir : Détail d’une main tenant un coquillage"><img src="img/a_01999.jpg" alt="Détail d’une main tenant un coquillage" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_06_nets.jpg" aria-label="Agrandir : Allongé sur les filets"><img src="img/c_06_nets.jpg" alt="Allongé sur les filets" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02298.jpg" aria-label="Agrandir : Veste vert d’eau contre la roche corallienne"><img src="img/a_02298.jpg" alt="Veste vert d’eau contre la roche corallienne" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02271.jpg" aria-label="Agrandir : Torse hors du sable sous un parasol de bois"><img src="img/a_02271.jpg" alt="Torse hors du sable sous un parasol de bois" width="1080" height="1616" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Manda, les palmiers</h3><div class="rows"><figure style="--r:1.5000"><button type="button" class="ph" data-full="img/m_9631.jpg" aria-label="Agrandir : Palmiers doum et silhouette écrue"><img src="img/m_9631.jpg" alt="Palmiers doum et silhouette écrue" width="1776" height="1184" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_05_mancala.jpg" aria-label="Agrandir : Deux plateaux de bao sculptés en forme de poissons"><img src="img/c_05_mancala.jpg" alt="Deux plateaux de bao sculptés en forme de poissons" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_07_dots.jpg" aria-label="Agrandir : Chemise à boutons ronds et chapeau conique"><img src="img/c_07_dots.jpg" alt="Chemise à boutons ronds et chapeau conique" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/m_9703.jpg" aria-label="Agrandir : Gros plan sur la chemise à pois"><img src="img/m_9703.jpg" alt="Gros plan sur la chemise à pois" width="1184" height="1776" loading="lazy"></button></figure><figure style="--r:1.5000"><button type="button" class="ph" data-full="img/m_9653.jpg" aria-label="Agrandir : Appuyée contre un tronc de palmier"><img src="img/m_9653.jpg" alt="Appuyée contre un tronc de palmier" width="1776" height="1184" loading="lazy"></button></figure><figure style="--r:0.6663"><button type="button" class="ph" data-full="img/m_9739.jpg" aria-label="Agrandir : Visage entre deux poissons de bois"><img src="img/m_9739.jpg" alt="Visage entre deux poissons de bois" width="621" height="932" loading="lazy"></button></figure><figure style="--r:1.5000"><button type="button" class="ph" data-full="img/m_9755.jpg" aria-label="Agrandir : Un chien s’invite sur le plateau"><img src="img/m_9755.jpg" alt="Un chien s’invite sur le plateau" width="1776" height="1184" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/m_9760.jpg" aria-label="Agrandir : Face à la mer, chapeau conique"><img src="img/m_9760.jpg" alt="Face à la mer, chapeau conique" width="1184" height="1776" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Manda, les ruines</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_08_door.jpg" aria-label="Agrandir : Ensemble vert devant une porte ancienne"><img src="img/c_08_door.jpg" alt="Ensemble vert devant une porte ancienne" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02437.jpg" aria-label="Agrandir : Assise devant une fenêtre en arche"><img src="img/a_02437.jpg" alt="Assise devant une fenêtre en arche" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02551.jpg" aria-label="Agrandir : Portrait sous une natte tissée"><img src="img/a_02551.jpg" alt="Portrait sous une natte tissée" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02589.jpg" aria-label="Agrandir : Appui-tête en bois posé sur la coiffure"><img src="img/a_02589.jpg" alt="Appui-tête en bois posé sur la coiffure" width="1080" height="1616" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Shela, les boutres et la ville</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_11_boat.jpg" aria-label="Agrandir : Chemise crème et kikoy contre un boutre"><img src="img/c_11_boat.jpg" alt="Chemise crème et kikoy contre un boutre" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02987.jpg" aria-label="Agrandir : Assis sur la coque d’un boutre"><img src="img/a_02987.jpg" alt="Assis sur la coque d’un boutre" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_12_portrait.jpg" aria-label="Agrandir : Portrait de profil, veste écrue"><img src="img/c_12_portrait.jpg" alt="Portrait de profil, veste écrue" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_13_yellow.jpg" aria-label="Agrandir : Palme devant une façade ocre"><img src="img/c_13_yellow.jpg" alt="Palme devant une façade ocre" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02818.jpg" aria-label="Agrandir : Ensemble blanc et grande palme"><img src="img/a_02818.jpg" alt="Ensemble blanc et grande palme" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02786.jpg" aria-label="Agrandir : Un âne passe devant la façade ocre"><img src="img/a_02786.jpg" alt="Un âne passe devant la façade ocre" width="1080" height="1616" loading="lazy"></button></figure><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_14_pink.jpg" aria-label="Agrandir : Chemise rose devant une maison au toit de palmes"><img src="img/c_14_pink.jpg" alt="Chemise rose devant une maison au toit de palmes" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02754.jpg" aria-label="Agrandir : Allongée sur des tubes noirs près d’une coque"><img src="img/a_02754.jpg" alt="Allongée sur des tubes noirs près d’une coque" width="1080" height="1616" loading="lazy"></button></figure></div></div><div class="chapter"><h3>Dernière lumière</h3><div class="rows"><figure style="--r:0.6667"><button type="button" class="ph" data-full="img/c_10_sunset.jpg" aria-label="Agrandir : Ensemble moutarde au coucher du soleil"><img src="img/c_10_sunset.jpg" alt="Ensemble moutarde au coucher du soleil" width="1200" height="1800" loading="lazy"></button></figure><figure style="--r:0.6683"><button type="button" class="ph" data-full="img/a_02649.jpg" aria-label="Agrandir : Les pieds dans l’eau, bras levé"><img src="img/a_02649.jpg" alt="Les pieds dans l’eau, bras levé" width="1080" height="1616" loading="lazy"></button></figure></div></div>
+</section>
+
+<section class="docu" id="documentaire">
+  <h2>Documentaire à Lamu</h2>
+  <p>Sur l’île, on tend le micro et on regarde travailler.</p>
+  <div class="wide" style="margin-top:48px"><article class="film feature"><button type="button" class="play" data-video="vid/ken.mp4" data-title="La parole à Ken" data-poster="img/p_ken.jpg" aria-label="Lire : La parole à Ken"><img src="img/p_ken.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">1:00</span></button><h4>La parole à Ken</h4><p>Une minute d’entretien. La parole est à lui.</p></article></div>
+  <h3>Autres voix</h3>
+  <div class="grid"><article class="film "><button type="button" class="play" data-video="vid/doc_ali.mp4" data-title="Ali" data-poster="img/p_doc_ali.jpg" aria-label="Lire : Ali"><img src="img/p_doc_ali.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:22</span></button><h4>Ali</h4><p>Sur son bateau, dans la mangrove.</p></article><article class="film "><button type="button" class="play" data-video="vid/doc_omar.mp4" data-title="Omar" data-poster="img/p_doc_omar.jpg" aria-label="Lire : Omar"><img src="img/p_doc_omar.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:22</span></button><h4>Omar</h4><p>Dans la cour, à Lamu.</p></article><article class="film "><button type="button" class="play" data-video="vid/doc_jumah.mp4" data-title="Jumah" data-poster="img/p_doc_jumah.jpg" aria-label="Lire : Jumah"><img src="img/p_doc_jumah.jpg" alt="" width="1280" height="720" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur">0:22</span></button><h4>Jumah</h4><p>Face caméra.</p></article></div>
+  <h3>Visages et ateliers</h3>
+  <div class="people"><figure><button type="button" class="ph" data-full="img/d_faizo.jpg" aria-label="Agrandir : Faizo"><img src="img/d_faizo.jpg" alt="Faizo" width="1400" height="788" loading="lazy"></button><figcaption>Faizo</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_almasi.jpg" aria-label="Agrandir : Almasi"><img src="img/d_almasi.jpg" alt="Almasi" width="1400" height="788" loading="lazy"></button><figcaption>Almasi</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_alibaba.jpg" aria-label="Agrandir : Ali Baba, design"><img src="img/d_alibaba.jpg" alt="Ali Baba, design" width="1400" height="788" loading="lazy"></button><figcaption>Ali Baba, design</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_mike.jpg" aria-label="Agrandir : Mike, réalisateur"><img src="img/d_mike.jpg" alt="Mike, réalisateur" width="1400" height="788" loading="lazy"></button><figcaption>Mike, réalisateur</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_odyio.jpg" aria-label="Agrandir : Odyio, styliste"><img src="img/d_odyio.jpg" alt="Odyio, styliste" width="1400" height="788" loading="lazy"></button><figcaption>Odyio, styliste</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_lulu.jpg" aria-label="Agrandir : L’atelier Lulu Stories"><img src="img/d_lulu.jpg" alt="L’atelier Lulu Stories" width="1400" height="788" loading="lazy"></button><figcaption>L’atelier Lulu Stories</figcaption></figure><figure><button type="button" class="ph" data-full="img/d_weave.jpg" aria-label="Agrandir : Le fil sur le métier"><img src="img/d_weave.jpg" alt="Le fil sur le métier" width="1400" height="788" loading="lazy"></button><figcaption>Le fil sur le métier</figcaption></figure></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Racontez-moi votre histoire.</h2>
+  <p>Une idée, un projet, un tournage à l’autre bout du monde : écrivez-moi ou appelez.</p>
+  <a class="mail" href="mailto:noemontane@orange.fr">noemontane@orange.fr</a>
+  <a class="tel" href="tel:+33645246141">06 45 24 61 41</a>
+  <div class="row">
+    <button type="button" class="copy" id="copy">Copier l’adresse</button>
+    <a href="https://www.instagram.com/artdepercevoir/" target="_blank" rel="noopener">Instagram @artdepercevoir</a>
+    <a href="https://artdepercevoir.com" target="_blank" rel="noopener">artdepercevoir.com</a>
+  </div>
+</section>
+
+<dialog id="box" aria-label="Visionneuse">
+  <button type="button" class="x" id="close">Fermer</button>
+  <div class="stage">
+    <div id="media" style="display:contents"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="arrows" id="arrows"><button type="button" id="prev">Précédente</button><button type="button" id="next">Suivante</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var hv=document.getElementById('heroVideo'), sub=document.getElementById('sub'), pb=document.getElementById('pause');
+  var places=['Les dunes','Plage de Shela','Manda, les palmiers','Manda, à marée basse','Manda, les ruines','Plage de Shela','Manda, les palmiers','Manda, au coucher du soleil'];
+  function label(){pb.textContent=hv.paused?'Lecture':'Pause'}
+  hv.addEventListener('timeupdate',function(){var d=hv.duration||19.2;sub.textContent=places[Math.min(7,Math.floor(hv.currentTime/(d/8)))]});
+  hv.addEventListener('play',label); hv.addEventListener('pause',label);
+  hv.muted=true;
+  function start(){var p=hv.play(); if(p&&p.catch)p.catch(label)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) start(); else label();
+  pb.addEventListener('click',function(){hv.paused?start():hv.pause()});
+
+  var box=document.getElementById('box'), media=document.getElementById('media'), cap=document.getElementById('cap'), arrows=document.getElementById('arrows');
+  var set=[], i=0, resume=false;
+  function open(){ if(!box.open){resume=!hv.paused; hv.pause(); box.showModal(); document.body.style.overflow='hidden'} }
+  function show(){
+    var b=set[i], img=new Image(); img.src=b.dataset.full; img.alt=b.querySelector('img').alt;
+    media.replaceChildren(img); cap.textContent=img.alt+'  ('+(i+1)+' sur '+set.length+')';
+  }
+  document.addEventListener('click',function(e){
+    var ph=e.target.closest('.ph'), pl=e.target.closest('.play');
+    if(ph){set=[].slice.call(ph.closest('section').querySelectorAll('.ph')); i=set.indexOf(ph); arrows.hidden=false; arrows.style.display=''; open(); show()}
+    if(pl){
+      var v=document.createElement('video'); v.controls=true; v.playsInline=true; v.poster=pl.dataset.poster; v.src=pl.dataset.video;
+      v.addEventListener('error',function(){cap.textContent='La vidéo ne se charge pas. Fermez puis réessayez.'});
+      set=[]; arrows.style.display='none'; media.replaceChildren(v); cap.textContent=pl.dataset.title; open();
+      var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    }
+  });
+  function step(n){ if(set.length){i=(i+n+set.length)%set.length; show()} }
+  document.getElementById('prev').addEventListener('click',function(){step(-1)});
+  document.getElementById('next').addEventListener('click',function(){step(1)});
+  box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1); if(e.key==='ArrowRight')step(1)});
+  document.getElementById('close').addEventListener('click',function(){box.close()});
+  box.addEventListener('close',function(){var v=media.querySelector('video'); if(v){v.pause();v.removeAttribute('src');v.load()} media.replaceChildren(); document.body.style.overflow=''; if(resume)start()});
+
+  var line=document.getElementById('line');
+  document.querySelectorAll('.scrollers button').forEach(function(b){b.addEventListener('click',function(){
+    line.scrollBy({left:Number(b.dataset.dir)*line.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  })});
+
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var ok=function(){c.textContent='Adresse copiée'}, no=function(){c.textContent='Sélectionnez l’adresse ci-dessus'};
+    try{navigator.clipboard.writeText('noemontane@orange.fr').then(ok,no)}catch(e){no()}
+  });
+})();
+</script>
+</body>
+</html>
